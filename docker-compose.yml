@@ -1,0 +1,44 @@
+version: '3.8' 
+ 
+services: 
+  postgres: 
+    image: postgres:15 
+    environment: 
+      POSTGRES_DB: smart_iv_db 
+      POSTGRES_USER: smart_iv_user 
+      POSTGRES_PASSWORD: smart123 
+    ports: 
+      - "5432:5432" 
+    volumes: 
+      - postgres_data:/var/lib/postgresql/data 
+    networks: 
+      - smart_iv_network 
+ 
+  redis: 
+    image: redis:7-alpine 
+    ports: 
+      - "6379:6379" 
+    volumes: 
+      - redis_data:/data 
+    networks: 
+      - smart_iv_network 
+ 
+  mosquitto: 
+    image: eclipse-mosquitto:2 
+    ports: 
+      - "1883:1883" 
+      - "9001:9001" 
+    volumes: 
+      - ./docker/mosquitto/config:/mosquitto/config 
+      - mosquitto_data:/mosquitto/data 
+    networks: 
+      - smart_iv_network 
+ 
+networks: 
+  smart_iv_network: 
+    driver: bridge 
+ 
+volumes: 
+  postgres_data: 
+  redis_data: 
+  mosquitto_data: 
